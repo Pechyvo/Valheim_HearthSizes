@@ -1,0 +1,10 @@
+{
+  "name": "Hearth_Sizes",
+  "version_number": "0.1.0",
+  "website_url": "https://github.com/Pechyvo/Valheim_HearthSizes",
+  "description": "Add configurable hearth sizes to Valheim's Hammer menu, with scaled fire effects and multiplayer config sync.",
+  "dependencies": [
+    "denikson-BepInExPack_Valheim-5.4.2360",
+    "ValheimModding-Jotunn-2.30.3"
+  ]
+}

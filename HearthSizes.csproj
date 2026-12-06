@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="HearthSizes.local.props" Condition="Exists('HearthSizes.local.props')" />
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>12</LangVersion>
+    <Version>0.1.0</Version>
+    <AssemblyName>HearthSizes</AssemblyName>
+    <GameManaged>$(ValheimPath)\valheim_Data\Managed</GameManaged>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx" HintPath="$(BepInExCore)\BepInEx.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(BepInExCore)\0Harmony.dll" Private="false" />
+    <Reference Include="Jotunn" HintPath="$(JotunnDll)" Private="false" />
+    <Reference Include="assembly_valheim" HintPath="$(GameManaged)\assembly_valheim.dll" Private="false" />
+    <Reference Include="assembly_utils" HintPath="$(GameManaged)\assembly_utils.dll" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(GameManaged)\UnityEngine.dll" Private="false" />
+    <Reference Include="UnityEngine.AssetBundleModule" HintPath="$(GameManaged)\UnityEngine.AssetBundleModule.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(GameManaged)\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.ParticleSystemModule" HintPath="$(GameManaged)\UnityEngine.ParticleSystemModule.dll" Private="false" />
+  </ItemGroup>
+
+  <Target Name="CheckModReferences" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(ValheimPath)' == '' Or !Exists('$(GameManaged)\assembly_valheim.dll')" Text="Set ValheimPath to the Valheim install folder." />
+    <Error Condition="!Exists('$(BepInExCore)\BepInEx.dll')" Text="Set BepInExCore to the BepInEx/core directory." />
+    <Error Condition="!Exists('$(JotunnDll)')" Text="Set JotunnDll to the full path to Jotunn.dll." />
+  </Target>
+</Project>
